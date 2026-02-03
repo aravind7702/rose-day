@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Rose Day 🌹</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ff4e50, #f9d423);
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .container {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+      z-index: 2;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+
+    p {
+      margin-top: 10px;
+      font-size: 1.3rem;
+    }
+
+    .rose {
+      position: absolute;
+      font-size: 2rem;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.9;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Happy Rose Day 🌹</h1>
+    <p>rose day ki roses em ravu le velli reels chuskoo 😄🌹</p>
+  </div>
+
+  <script>
+    const rosesCount = 80; // number of roses
+
+    for (let i = 0; i < rosesCount; i++) {
+      const rose = document.createElement('div');
+      rose.classList.add('rose');
+      rose.innerText = '🌹';
+
+      rose.style.left = Math.random() * 100 + 'vw';
+      rose.style.animationDuration = 5 + Math.random() * 5 + 's';
+      rose.style.fontSize = 1.5 + Math.random() * 2 + 'rem';
+      rose.style.animationDelay = Math.random() * 5 + 's';
+
+      document.body.appendChild(rose);
+    }
+  </script>
+
+</body>
+</html>
